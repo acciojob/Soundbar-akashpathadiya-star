@@ -1,35 +1,32 @@
-//your JS code here. If required.
 
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-    background-color: #a164df;
-}
+let buttons = document.querySelectorAll(".btn");
+let currentAudio = null;
 
-#buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-}
+for (let i = 0; i < buttons.length; i++) {
 
-.btn {
-    background-color: #663399;
-    color: white;
-    border: none;
-    padding: 25px 40px;
-    border-radius: 5px;
-    font-size: 18px;
-    cursor: pointer;
-}
+    buttons[i].addEventListener("click", function() {
 
-.btn:hover {
-    opacity: 0.8;
-}
+        if (buttons[i].classList.contains("stop")) {
 
-.stop {
-    background-color: #333;
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+
+        } else {
+
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+
+            let sound = buttons[i].getAttribute("data-sound");
+
+            currentAudio = new Audio("./sounds/" + sound + ".mp3");
+
+            currentAudio.play();
+        }
+
+    });
+
 }
